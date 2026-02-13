@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark Mode Base Styles */
+@layer base {
+    /* Smooth color transitions when toggling dark mode */
+    html {
+        @apply transition-colors duration-200;
+    }
+
+    /* Default text colors for dark mode */
+    html.dark {
+        color-scheme: dark;
+        @apply bg-gray-900 text-gray-100;
+    }
+
+    /* Body background */
+    html.dark body {
+        @apply bg-gray-900;
+    }
+
+    /* Default heading styles */
+    html.dark h1,
+    html.dark h2,
+    html.dark h3,
+    html.dark h4,
+    html.dark h5,
+    html.dark h6 {
+        @apply text-white;
+    }
+
+    /* Default paragraph and text */
+    html.dark p,
+    html.dark span,
+    html.dark div {
+        color: inherit;
+    }
+
+    /* Form inputs dark mode */
+    html.dark input,
+    html.dark textarea,
+    html.dark select {
+        @apply bg-gray-700 border-gray-600 text-gray-100 placeholder-gray-400;
+    }
+
+    html.dark input:focus,
+    html.dark textarea:focus,
+    html.dark select:focus {
+        @apply border-indigo-500 ring-indigo-500;
+    }
+
+    /* Links */
+    html.dark a {
+        @apply text-indigo-400 hover:text-indigo-300;
+    }
+
+    /* Prose (Markdown) dark mode */
+    html.dark .prose {
+        @apply text-gray-200;
+    }
+
+    html.dark .prose h1,
+    html.dark .prose h2,
+    html.dark .prose h3,
+    html.dark .prose h4 {
+        @apply text-white;
+    }
+
+    html.dark .prose p,
+    html.dark .prose li {
+        @apply text-gray-300;
+    }
+
+    html.dark .prose code {
+        @apply bg-gray-700 text-gray-200;
+    }
+
+    html.dark .prose blockquote {
+        @apply border-indigo-500 text-gray-400;
+    }
+}
+
+@layer components {
+    /* Card component dark variants */
+    .dark-card {
+        @apply bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700;
+    }
+
+    /* Text color utilities for dark mode */
+    .text-primary {
+        @apply text-gray-900 dark:text-gray-100;
+    }
+
+    .text-secondary {
+        @apply text-gray-600 dark:text-gray-300;
+    }
+
+    .text-muted {
+        @apply text-gray-500 dark:text-gray-400;
+    }
+}
